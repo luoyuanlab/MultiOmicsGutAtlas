@@ -16,10 +16,10 @@ Panel letters refer to the figures (Fig 3 = UC spatial; Supp 6 = WTX coverage, U
 | `06_il1_cellchat_distance_sensitivity.R` | CellChat IL-1 signalling on the imputed 1K annotation; contact and range settings | imputed 1K labels → CellChat objects, plots | Supp 7E |
 | `07_mac_fib_spatial_input.py` | Shared spatial input (CosMx 6K, middle section of each block) and the per-macrophage distance and receptor table | 6K h5ads → `uc_cosmx_colocal_input.h5ad`, `cohort_summary.csv`, `ligand_programs.csv`, distance table | input of 09-12 |
 | `08_wtx_ligand_regulator_pairs.ipynb` | NicheNet-predicted regulators in OGN⁺RSPO3⁺ fibroblasts near vs far from Mac S+M+S+ (WTX), by expression and target score | WTX h5ad, NicheNet tables of `uc_scrna/14` → `ogn_spp1_mac_nichenet_tf_spatial_validation_combined_v2.csv` | input of 09 |
-| `09_ligand_regulator_cooccurrence.py` | Ligand in the nearest Mac S+M+S+ vs regulator in each OGN⁺RSPO3⁺ fibroblast (random-effects pooled); co-occurrence of activated fibroblasts; neighbour models; NicheNet ligand activity plot | 07 input, 08 pair table, 1K validation, WTX → panels, supplementary tables | Fig 3D, 3E, 3I, 3J |
-| `10_tnc_mmp1_spatial.py` | TNC in OGN⁺RSPO3⁺ fibroblasts near MMP1⁺ macrophages (logistic regression, maps); TNC vs its NicheNet regulators against random genes | 07 input, WTX → panels, CSVs | Fig 3F, Supp 6G |
-| `11_macrophage_distance_glmm.R` | Mixed-effects logistic regression of SPP1, MMP9 and receptor detection in SELENOP⁺ macrophages on distance to OGN⁺RSPO3⁺ fibroblasts | 07 distance table → `glmm_final.csv` | Fig 3H |
-| `12_macrophage_distance_forest.py` | Forest plot and supplementary table of the models | 11 model table → `fig_distance_forest.png`, `supp_table_distance_models_cosmx.csv` | Fig 3H |
+| `09_ligand_regulator_cooccurrence.py` | Ligand in the nearest Mac S+M+S+ vs regulator in each OGN⁺RSPO3⁺ fibroblast (random-effects pooled); co-occurrence of activated fibroblasts; neighbour models; NicheNet ligand activity plot | 07 input, 08 pair table, 1K validation, WTX → panels, supplementary tables | Fig 3E, 3F, 3I, 3J |
+| `10_tnc_mmp1_spatial.py` | TNC in OGN⁺RSPO3⁺ fibroblasts near MMP1⁺ macrophages (logistic regression, maps); TNC vs its NicheNet regulators against random genes | 07 input, WTX → panels, CSVs | Fig 3G, Supp 6G |
+| `11_macrophage_distance_glmm.R` | Mixed-effects logistic regression of SPP1, MMP9 and receptor detection in SELENOP⁺ macrophages on distance to OGN⁺RSPO3⁺ fibroblasts | 07 distance table → `glmm_final.csv` | Fig 3D |
+| `12_macrophage_distance_forest.py` | Forest plot and supplementary table of the models | 11 model table → `fig_distance_forest.png`, `supp_table_distance_models_cosmx.csv` | Fig 3D |
 
 ## Run order
 

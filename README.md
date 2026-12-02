@@ -11,8 +11,8 @@ Yanyi Ding, Yawei Li, Cenfu Wei, Shannon Keenan, Yiming Li, Jiwoon Park, Wenjing
 We integrated public and new single-cell RNA-seq data into atlases of ulcerative colitis (UC) and Crohn's disease (CD), and profiled UC and CD tissue with CosMx spatial transcriptomics (1K, 6K and whole-transcriptome panels) and CosMx spatial proteomics.
 
 - **UC.** With inflammation, macrophages shift from SELENOP⁺ resident to monocyte-derived states, alongside fibroblast activation from ADAMDEC1⁺ through OGN⁺RSPO3⁺ to activated states. In tissue, SELENOP⁺MMP9⁺SPP1⁺ macrophages co-localise with activated and TNC-high OGN⁺RSPO3⁺ fibroblasts. A graph-based model imputes genes missing from lower-plex CosMx panels.
-- **CD.** Tregs lose suppressive programs along a pseudotime trajectory. A Treg Suppression Score derived from this trajectory is high in antigen-presenting niches and near dendritic cells, and lower close to OGN⁺RSPO3⁺ fibroblast stroma, where CXCL12 is high.
-- **Anti-TNF.** In the public TAURUS cohort, non-remission after anti-TNF is associated with persistent macrophage-derived signals of the low-suppression niche (OSM, IL1B, IL6). In CD resections (CosMx 6K), CD80⁺ macrophages sit closer to CTLA4⁺ and CD28⁺ Tregs, and PD-L1⁺ macrophages closer to PD-1⁺ Tregs, than expected by chance.
+- **CD.** Tregs lose suppressive programs along a pseudotime trajectory. A Treg suppression score derived from this trajectory is high in antigen-presenting niches and near dendritic cells, and lower close to OGN⁺RSPO3⁺ fibroblast stroma, where CXCL12 is high.
+- **Anti-TNF.** In the public TAURUS cohort, Treg activation programs and macrophage-derived cytokines (OSM, IL1B, IL6) and co-stimulatory ligands fall together in remission and persist in non-remission. In CD resections (CosMx 6K), CD80⁺ macrophages sit closer to CTLA4⁺ and CD28⁺ Tregs, and PD-L1⁺ macrophages closer to PD-1⁺ Tregs, than expected by chance; CD80⁺ macrophages sit near receptor-expressing Tregs but not near Tregs lacking these receptors.
 - **Spatial proteomics.** Protein measured in the same cells supports the RNA-defined lineages in UC and CD, and in CD ileum PD-L1⁺ macrophages lie closer to PD-1⁺ Tregs than expected.
 
 ## Data
@@ -30,10 +30,10 @@ We integrated public and new single-cell RNA-seq data into atlases of ulcerative
 Each folder has its own README with one line per file (analysis, inputs, outputs, panels) and the run order.
 
 ```
-uc_scrna/              UC scRNA-seq atlas: integration, annotation, macrophage and fibroblast analyses (Fig 2, Fig 3D/G)
+uc_scrna/              UC scRNA-seq atlas: integration, annotation, macrophage and fibroblast analyses (Fig 2, Fig 3E/H)
 cd_scrna/              CD scRNA-seq atlas and Treg pseudotime, pathways and ligand-receptor prioritization (Fig 4)
 cosmx_uc/              UC CosMx 1K / 6K / WTX: processing, annotation, macrophage-fibroblast spatial analyses (Fig 3)
-cosmx_cd/              CD CosMx: Treg label transfer, Treg Suppression Score, neighbourhoods, APCs, CXCL12-High Regions, ligand-receptor proximity (Fig 5, Fig 6C-D)
+cosmx_cd/              CD CosMx: Treg label transfer, Treg suppression score, neighbourhoods, APCs, CXCL12-high regions, ligand-receptor proximity (Fig 5, Fig 6C-D)
 treatment_validation/  TAURUS anti-TNF scRNA-seq: Treg programs, cytokine sources and ligand senders (Fig 6A-B)
 cosmx_multiomics/      CosMx spatial proteomics: protein-defined lineages, PD-L1/PD-1 proximity (Supp 6D-E, 9I-J, 11D)
 cite-tcr/              CITE-seq protein of macrophages; TCR repertoire of Tregs
@@ -67,7 +67,7 @@ The tables list the code behind each panel and supplementary table. "Not in repo
 |---|---|
 | Fig 1 | Study design (no code) |
 | Fig 2 | A-C `uc_scrna/02-08`; D `uc_scrna/03`; E `uc_scrna/09` (section `F2E_macrophage_subtype_composition`); F `uc_scrna/10` (gene-symbol harmonisation of its input: not in repo); G `uc_scrna/11`; H-J `uc_scrna/12` (per-sample ADAMDEC1⁺ fraction table: not in repo) |
-| Fig 3 | A `cosmx_uc/05` (1K Seurat objects: not in repo); B-C `cosmx_uc/01`, `03`, `04`; D `uc_scrna/14`, `cosmx_uc/09`; E `cosmx_uc/07-09`; F `cosmx_uc/10`; G `uc_scrna/14-15`; H `cosmx_uc/07`, `11-12`; I-J `cosmx_uc/09` |
+| Fig 3 | A `cosmx_uc/05` (1K Seurat objects: not in repo); B-C `cosmx_uc/01`, `03`, `04`; D `cosmx_uc/07`, `11-12`; E `uc_scrna/14`, `cosmx_uc/09`; F `cosmx_uc/07-09`; G `cosmx_uc/10`; H `uc_scrna/14-15`; I-J `cosmx_uc/09` |
 | Fig 4 | A-B `cd_scrna/01-10`; C `cd_scrna/11`; D-F `cd_scrna/12`; G `cd_scrna/14`; H-I `cd_scrna/15-16` |
 | Fig 5 | A `cosmx_cd/14` (WTX biopsies `cosmx_cd/01-02`); B `cosmx_cd/11-12`, `14`; C `cosmx_cd/12-13`; D `cosmx_cd/15`; E-F `cosmx_cd/16`; score and inputs `cosmx_cd/03-10`, `cd_scrna/16` (resection cell metadata table: not in repo) |
 | Fig 6 | A `treatment_validation/03`; B `treatment_validation/04`; C-D `cosmx_cd/19` (statistics `cosmx_cd/18`; sender groups from `treatment_validation/05`); TAURUS data preparation `treatment_validation/01-02` |
@@ -81,7 +81,7 @@ The tables list the code behind each panel and supplementary table. "Not in repo
 | Supp 8 | A-E `cd_scrna/01-10`; F `cite-tcr/01`, `03`; G `cd_scrna/11` |
 | Supp 9 | A-E `cd_scrna/13`; F `cd_scrna/14`; G-H `cd_scrna/16`; I-J `cosmx_multiomics/07` (CD object `cosmx_multiomics/02`, `04`, `06`) |
 | Supp 10 | A `cosmx_cd/12-13`; B `cosmx_cd/17`; C `cosmx_cd/15`; D-E `cosmx_cd/16` |
-| Supp 11 | A `treatment_validation/05`; B-C `cosmx_cd/19` (statistics `cosmx_cd/18`); D `cosmx_multiomics/07` (CD object `cosmx_multiomics/06`) |
+| Supp 11 | A `treatment_validation/05`; B-C `cosmx_cd/19` (statistics `cosmx_cd/18`); D `cosmx_multiomics/07` (CD object `cosmx_multiomics/06`); E `cosmx_cd/19` (statistics `cosmx_cd/18`, section `S11E_dc_sender_check`) |
 
 | Supplementary table | Code |
 |---|---|

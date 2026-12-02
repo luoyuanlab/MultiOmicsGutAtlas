@@ -4,16 +4,20 @@
 Panels: Fig 6C (per-section O/E dot plot of the 8 co-stimulatory/suppressive receptor module pairs, log axis, median dot, BH stars),
         Fig 6D (whole section 43563_A4: CD80+ Mac -> CTLA4+ and CD80+ Mac -> CD28+ strict Tregs within 30 um, CN tint),
         Supp 11B (per-pair bars: sections with O/E > 1, observed pairs; CN of the Treg in each pair vs all strict Tregs),
-        Supp 11C (whole section 54033_B4, same two pairs).
-Adapted from revision scripts Fig6C_spatial_lr_dotplot_maps.py and SuppFig10B_spatial_lr_support_niche_maps.py.
+        Supp 11C (whole section 54033_B4, same two pairs),
+        Supp 11E (median O/E of macrophage and DC senders toward receptor+ (filled) and receptor- (open) strict Tregs, 5 pairs, 30 um).
+Adapted from revision scripts Fig6C_spatial_lr_dotplot_maps.py, SuppFig10B_spatial_lr_support_niche_maps.py and
+SuppFig11E_receptor_specificity_dc_vs_mac.py.
 Rows: perm_q_bh_treg ascending, then sections with O/E > 1 descending, then sections with zero pairs ascending, then observed pairs
-  descending. Maps: tissue pieces (50 um occupancy grid, 1-bin dilation, 8-neighbour components) packed by translation only; pairs
-  found in the original coordinates. Supp 11C section = highest mean O/E (CTLA4, CD28) among sections with >= 20 pairs for both.
-Inputs: SuppFig10B_spatial_lr_pairspecific_stats.csv and cache/spatial_lr/lr_genes_lognorm_allcells.parquet (18); resection
-  combined/all_samples.parquet; treg_definition_comparison_per_cell.csv (10); cellular_neighborhoods_v2/ (11, 12).
+  descending (Supp 11E: the Fig 6C order of these pairs). Maps: tissue pieces (50 um occupancy grid, 1-bin dilation, 8-neighbour
+  components) packed by translation only; pairs found in the original coordinates. Supp 11C section = highest mean O/E (CTLA4, CD28)
+  among sections with >= 20 pairs for both.
+Inputs: SuppFig10B_spatial_lr_pairspecific_stats.csv, dc_sender_spatial_lr_pair_results.csv and cache/spatial_lr/lr_genes_lognorm_allcells.parquet
+  (18); resection combined/all_samples.parquet; treg_definition_comparison_per_cell.csv (10); cellular_neighborhoods_v2/ (11, 12).
 Outputs: Fig6_treg_antitnf_taurus/Fig6C_spatial_lr_dotplot_maps.png, .csv (Fig 6C-D);
-  SuppFig11_treg_ligand_senders_spatial_lr/SuppFig11B_spatial_lr_support_niche_maps.png, .csv and SuppFig10B_pair_cn_counts.csv (Supp 11B-C).
-Sections (after 18): F6CD_dotplot_maps, S11BC_support_niche_maps.
+  SuppFig11_treg_ligand_senders_spatial_lr/SuppFig11B_spatial_lr_support_niche_maps.png, .csv and SuppFig10B_pair_cn_counts.csv (Supp 11B-C);
+  SuppFig11_treg_ligand_senders_spatial_lr/SuppFig11E_receptor_specificity_dc_vs_mac.png, .csv (Supp 11E).
+Sections (after 18): F6CD_dotplot_maps, S11BC_support_niche_maps, S11E_receptor_specificity.
 Run: python 19_spatial_lr_figures.py, or RUN_SECTIONS=<id>[,<id>...] for single sections (file order).
 """
 import os
@@ -528,3 +532,98 @@ if _run('S11BC_support_niche_maps'):
     with open(f'{STEM}.csv', 'w') as fh: C.to_csv(fh, index=False)
     pd.set_option('display.width', 250); pd.set_option('display.max_columns', 30)
     print(C[C.part != 'per section (source of the bars)'].drop(columns=['note', 'row_order_rule']).to_string(), flush=True)
+
+
+# ======================================================================================================================
+# Section S11E_receptor_specificity: Supp 11E median O/E of macrophage and DC senders toward receptor+ (filled) and receptor- (open) strict
+# Tregs at 30 um. Values from dc_sender_spatial_lr_pair_results.csv (18, S11E_dc_sender_check); Mac rows asserted against the Fig 6C CSV
+# ======================================================================================================================
+if _run('S11E_receptor_specificity'):
+    STEM = f'{S10}/SuppFig11E_receptor_specificity_dc_vs_mac'
+    SECS = ['11808_A4_Cos3', '11808_A4_Cos4', '18888_A10', '18888_A6', '43563_A1', '43563_A11', '43563_A4', '43563_A8', '54033_B4', '54033_B5', '54033_B7']
+    ROWS_E = ['CD80->CTLA4', 'CD80->CD28', 'CD274->PDCD1', 'CD86->CTLA4', 'CD86->CD28']       # Fig 6C row order; sender moved to the column
+    lab_e = lambda pr: f'{al(pr.split("->")[0])} → {al(pr.split("->")[1])}'
+    COLS = [('Mac', 'Macrophage Sender', 'q_bh_parent14', 'BH across the 14 Mac/Mo-Mac/Stromal rows (as Fig 6C)'),
+            ('DC', 'DC Sender', 'q_bh_dc_family', 'BH across the 7 DC rows')]
+    C_SIG = {'Mac': '#F28E2B', 'DC': '#C2185B'}; C_NS = '#222222'                 # DC crimson = Fig 5 protein palette C_DC
+    sig3 = lambda v: float(f'{v:.3g}')
+
+    # ---------------- data ----------------
+    dd = pd.read_csv(f'{S10}/dc_sender_spatial_lr_pair_results.csv')
+    dd = dd[dd.radius_um == 30].set_index(['pair', 'sender'])
+    par = px[(px.sender == 'Mac') & (px.role == 'primary')]
+    REC = []
+    for snd, coltitle, qf, qdesc in COLS:
+        for i, pr in enumerate(ROWS_E):
+            r = dd.loc[(pr, snd)]
+            xp = r[[f'obs_exp_treg_{s}' for s in SECS]].values.astype(float); xn = r[[f'obs_exp_treg_rneg_{s}' for s in SECS]].values.astype(float)
+            assert np.isfinite(xp).all() and np.isfinite(xn).all() and r.sections_tested_treg == 11 and r.sections_tested_treg_rneg == 11
+            mp, mn = float(np.median(xp)), float(np.median(xn))
+            assert sig3(mp) == r.obs_exp_median_treg and sig3(mn) == r.obs_exp_median_treg_rneg, (pr, snd)
+            for x_, n_ in ((xp, r.sections_obs_exp_gt1_treg), (xn, r.sections_obs_exp_gt1_treg_rneg)):   # CSV O/E are 3 s.f.: a section at 1.00 may be > 1 unrounded
+                assert (x_ > 1).sum() <= n_ <= (x_ >= 1).sum(), (pr, snd)
+            qp, qn = r[f'{qf}_treg'], r[f'{qf}_treg_rneg']
+            if snd == 'Mac':                                       # cross-check against the Supp 11B / Fig 6C statistics CSV
+                ps = par[(par.pair == pr) & (par.row == 'section')].set_index('section').loc[SECS]; pp = par[(par.pair == pr) & (par.row == 'pooled')].iloc[0]
+                assert np.allclose(ps.obs_exp_treg.values, xp) and np.allclose(ps.obs_exp_treg_rneg.values, xn)
+                assert np.isclose(pp.perm_q_bh_treg, qp) and np.isclose(pp.perm_q_bh_treg_rneg, qn)
+            REC.append(dict(plot_order=i + 1, row_label=lab_e(pr), pair=pr, sender=coltitle.replace(' Sender', ''), panel_column=coltitle,
+                            median_obs_exp_receptor_pos_tregs=sig3(mp), median_obs_exp_receptor_neg_tregs=sig3(mn),
+                            sections_obs_exp_gt1_receptor_pos=int(r.sections_obs_exp_gt1_treg), sections_obs_exp_gt1_receptor_neg=int(r.sections_obs_exp_gt1_treg_rneg),
+                            sections_tested=11, observed_pairs_receptor_pos=int(r.obs_pairs_treg), observed_pairs_receptor_neg=int(r.obs_pairs_treg_rneg),
+                            perm_p_receptor_pos=r.perm_p_treg, perm_p_receptor_neg=r.perm_p_treg_rneg, q_receptor_pos=sig3(qp), q_receptor_neg=sig3(qn),
+                            stars_receptor_pos=stars(qp), stars_receptor_neg=stars(qn), q_family=qdesc,
+                            q_combined_8mac_str_plus_7dc_receptor_pos=r.q_bh_combined_8mac_str_plus_7dc_treg,
+                            q_combined_8mac_str_plus_7dc_receptor_neg=r.q_bh_combined_8mac_str_plus_7dc_treg_rneg,
+                            plotted_colour=C_SIG[snd] if qp < 0.05 else C_NS, _mp=mp, _mn=mn))
+    T = pd.DataFrame(REC)
+    assert [sig3(v) for v in T[T.sender == 'Macrophage']._mp[:3]] == [1.51, 1.63, 1.41]                       # Fig 6C medians
+    assert (T[(T.sender == 'Macrophage') & T.pair.str.startswith('CD86')].q_receptor_pos >= 0.05).all()         # CD86 Mac pairs not significant (Fig 6C)
+
+    # ---------------- figure ----------------
+    FT = 13; plt.rcParams.update({'font.size': FT, 'font.family': 'DejaVu Sans', 'axes.linewidth': 1.1})
+    LO_E, HI_E = 0.55, 2.0; TK = [0.6, 0.8, 1, 1.25, 1.6, 2]
+    assert ((T[['_mp', '_mn']] > LO_E) & (T[['_mp', '_mn']] < HI_E)).all().all()
+    FW, FH = 7.6, 3.0; L0, AW, GAP, B0, AH = 1.72, 2.6, 0.3, 0.62, 1.95
+    fig = plt.figure(figsize=(FW, FH)); AX = {}
+    for k, (snd, coltitle, qf, _) in enumerate(COLS):
+        a = fig.add_axes([(L0 + k * (AW + GAP)) / FW, B0 / FH, AW / FW, AH / FH]); AX[snd] = a
+        t = T[T.panel_column == coltitle].sort_values('plot_order')
+        for _, r in t.iterrows():
+            y = -(r.plot_order - 1); c = r.plotted_colour
+            a.plot([r._mp, r._mn], [y, y], '-', color=c, lw=1.1, alpha=0.7, zorder=2)
+            a.plot(r._mn, y, 'o', ms=9, mfc='white', mec=c, mew=1.8, zorder=3)
+            a.plot(r._mp, y, 'o', ms=10, mfc=c, mec='black' if r.q_receptor_pos < 0.05 else c, mew=1.1 if r.q_receptor_pos < 0.05 else 0, zorder=4)
+            a.plot(r._mn, y, 'o', ms=9, mfc='none', mec=c, mew=1.8, zorder=5)          # ring redrawn on top so an open dot under a filled one stays visible
+            sd = 1 if r._mp >= r._mn else -1                                          # stars on the outer side of each dot, away from the joining line
+            for st_, xv, sgn, colr in ((r.stars_receptor_pos, r._mp, sd, '#222222'), (r.stars_receptor_neg, r._mn, -sd, '#777777')):
+                if st_: a.annotate(st_, (xv, y), xytext=(sgn * 8, 0), textcoords='offset points', ha='left' if sgn > 0 else 'right', va='center_baseline',
+                                   fontsize=FT + 1, fontweight='bold', color=colr)
+        a.axvline(1, color='#777777', ls='--', lw=1.1, zorder=1)
+        a.set_xscale('log', base=2); a.set_xlim(LO_E, HI_E); a.set_xticks(TK); a.set_xticklabels([f'{v:g}' for v in TK], fontsize=FT - 1); a.minorticks_off()
+        a.set_ylim(-len(ROWS_E) + 0.45, 0.6); a.set_yticks(-np.arange(len(ROWS_E)))
+        a.set_yticklabels([lab_e(p) for p in ROWS_E] if k == 0 else [], fontsize=FT)
+        a.tick_params(axis='y', length=0, pad=6); a.spines[['top', 'right', 'left']].set_visible(False)
+        a.set_title(coltitle, fontsize=FT, pad=4)
+    fig.text((L0 + AW + GAP / 2) / FW, 0.0 / FH, 'Ligand⁺ Sender Near Treg (Observed / Expected, Log Scale)', ha='center', va='bottom', fontsize=FT - 1)
+    fig.text(0.02 / FW, (B0 + AH / 2) / FH, 'Ligand → Treg Receptor', rotation=90, ha='left', va='center', fontsize=FT - 1)
+    mk = lambda **kw: Line2D([], [], marker='o', ls='', ms=9, **kw)
+    fig.legend(handles=[mk(mfc='#555555', mec='#555555'), mk(mfc='white', mec='#555555', mew=1.8)], labels=['Receptor⁺ Tregs (Filled)', 'Receptor⁻ Tregs (Open)'],
+               loc='lower center', ncol=2, frameon=False, fontsize=FT - 1, bbox_to_anchor=((L0 + AW + GAP / 2) / FW, (B0 + AH + 0.3) / FH), borderaxespad=0,
+               columnspacing=1.4, handletextpad=0.3)
+    fig.savefig(f'{STEM}.png', dpi=300, bbox_inches='tight', pad_inches=0.04)
+
+    # ---------------- checks: every plotted dot equals the CSV median ----------------
+    for snd, coltitle, _, _ in COLS:
+        a = AX[snd]; t = T[T.panel_column == coltitle].sort_values('plot_order')
+        filled = [l_ for l_ in a.lines if l_.get_marker() == 'o' and l_.get_markerfacecolor() not in ('white', 'none')]
+        opened = [l_ for l_ in a.lines if l_.get_marker() == 'o' and l_.get_markerfacecolor() == 'white']
+        rings = [l_ for l_ in a.lines if l_.get_marker() == 'o' and l_.get_markerfacecolor() == 'none']
+        assert np.allclose([l_.get_xdata()[0] for l_ in rings], t._mn)
+        assert np.allclose([l_.get_xdata()[0] for l_ in filled], t._mp) and np.allclose([l_.get_xdata()[0] for l_ in opened], t._mn)
+        assert np.allclose([l_.get_ydata()[0] for l_ in filled], -(t.plot_order - 1))
+        st = [x.get_text() for x in a.texts]; assert st == [s for r in t.itertuples() for s in (r.stars_receptor_pos, r.stars_receptor_neg) if s]
+    plt.close(fig)
+    with open(f'{STEM}.csv', 'w') as fh: T.drop(columns=['_mp', '_mn']).to_csv(fh, index=False)
+    print(T.drop(columns=['_mp', '_mn', 'q_family', 'perm_p_receptor_pos', 'perm_p_receptor_neg']).to_string(), flush=True)
+    print('wrote', STEM + '.png/.csv', flush=True)

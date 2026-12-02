@@ -21,8 +21,8 @@ Panel letters refer to the figures (Fig 2 = UC scRNA-seq atlas).
 | `11_macrophage_selenium_regulators.ipynb` | Stacked violin of selenium-influenced regulators across macrophage subtypes | atlas h5ad → panel | Fig 2G |
 | `12_fibroblast_activation_trajectory.py` | DPT and Palantir from four candidate roots; ADAMDEC1⁺ fraction by condition (mixed model); disease alignment of each root (patient bootstrap); PROGENy TGF-β / NF-κB / TNF-α along the trajectory | atlas h5ad, stromal embedding, `adamdec1_sample_proportions.csv` → pseudotime CSV, panels, supplementary tables | Fig 2H-J |
 | `13_cellchat_myeloid_fibroblast.R` | CellChat between myeloid and fibroblast populations; incoming and outgoing communication patterns | atlas RDS → CellChat objects, plots | Supp 4C-D, Supp 5A-B |
-| `14_nichenet_macrophage_to_fibroblast.R` | NicheNet: Mac S+M+S+ ligands for genes up in OGN⁺RSPO3⁺ vs ADAMDEC1⁺ fibroblasts; ligand-regulator links | atlas RDS → ligand activity and regulator tables | Fig 3D (scores), Fig 3G (TNC targets) |
-| `15_fibroblast_tnc_targets.ipynb` | Dot plot of TNC and its NicheNet targets across fibroblast subtypes | atlas h5ad → panel | Fig 3G |
+| `14_nichenet_macrophage_to_fibroblast.R` | NicheNet: Mac S+M+S+ ligands for genes up in OGN⁺RSPO3⁺ vs ADAMDEC1⁺ fibroblasts; ligand-regulator links | atlas RDS → ligand activity and regulator tables | Fig 3E (scores), Fig 3H (TNC targets) |
+| `15_fibroblast_tnc_targets.ipynb` | Dot plot of TNC and its NicheNet targets across fibroblast subtypes | atlas h5ad → panel | Fig 3H |
 | `16_nichenet_fibroblast_to_macrophage.py` | Patient pseudobulk DESeq2 (Mac S+M+S+ vs resident SELENOP⁺ macrophages), NicheNet ranking of fibroblast ligands, gene-set-size sensitivity, patient bootstrap, ligand-response test | atlas h5ad → panel, supplementary tables | Supp 5C |
 
 ## Run order
