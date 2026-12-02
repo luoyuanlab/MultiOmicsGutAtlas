@@ -1,8 +1,8 @@
-# MultiOmics Gut Atlas
+<img width="468" height="13" alt="image" src="https://github.com/user-attachments/assets/73827e0e-d1d6-4eca-b0a5-c2c582a677e7" /># MultiOmics Gut Atlas
 
 Code for **"Integrated single-cell and spatial atlases reveal myeloid–stromal niches linked to tissue remodeling and immune regulation in inflammatory bowel disease."**
 
-Yanyi Ding, Yawei Li, Cenfu Wei, Shannon Keenan, Yiming Li, Jiwoon Park, Wenjing Yang, Libeth Rosas, Frida Chavez, Isabella Peshek, Stephen B. Hanauer, Emanuelle Bellaguarda, Laura Yun, Christine Boumtri, Vitaliy Poylin, Randy Longman, Alexandra Livanos, Saurabh Mehandru, Ronen Sumagin, Yingzi Cong, Prajan Divakar, Michael Patrick, Liang Zhang, Kimberly Young, Ashley Heck, Mithra Korukonda, Daniel McGuire, Joseph Beechem, Christopher Mason, Mark T. Osterman, Melody Morris, Yuan Luo\*, Parambir S. Dulai\*
+Yanyi Ding, Yawei Li, Cenfu Wei, Shannon Keenan, Yiming Li, Jiwoon Park, Wenjing Yang, Libeth Rosas, Frida Chavez, Isabella Peshek, Stephen B. Hanauer, Emanuelle Bellaguarda, Laura Yun, Christine Boumtri, Vitaliy Poylin, Randy Longman, Alexandra Livanos, Saurabh Mehandru, Ronen Sumagin, Yingzi Cong, Jessica Maciuch, Slim Fourati, Prajan Divakar, Michael Patrick, Liang Zhang, Kimberly Young, Ashley Heck, Mithra Korukonda, Daniel McGuire, Joseph Beechem, Christopher Mason, Mark T. Osterman, Melody Morris, Yuan Luo\*, Parambir S. Dulai\*
 
 ![Overview](thumbnail.png)
 
