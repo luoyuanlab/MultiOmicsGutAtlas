@@ -20,7 +20,7 @@ We integrated public and new single-cell RNA-seq data into atlases of ulcerative
 | Data | Access |
 |---|---|
 | Integrated UC and CD scRNA-seq atlases | Built from public studies (Supplementary Tables 1, 2 and 8); processed objects will be shared through the figure repository: [link pending] |
-| CosMx WTX, 6K and spatial proteomics (UC, CD) | [GSE339024](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE339024); the additional UC CosMx 6K samples will be added there |
+| CosMx WTX, 6K and spatial proteomics (UC, CD) | [GSE339024](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE339024)|
 | CosMx 1K cohort (UC and CD) | [GSE312415](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE312415) |
 | CITE-seq with TCR-seq | [GSE311585](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE311585) |
 | TAURUS anti-TNF scRNA-seq | Thomas et al. (2024); access as described there |
